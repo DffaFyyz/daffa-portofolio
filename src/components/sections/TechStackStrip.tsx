@@ -1,8 +1,10 @@
 import { techStack } from "../../data/techStack";
 import { GlassPanel } from "../ui/GlassPanel";
+import { ScrollReveal } from "../ui/ScrollReveal";
 
 export function TechStackStrip() {
   return (
+    <ScrollReveal>
     <GlassPanel className="relative z-10 my-8 flex flex-col gap-5 overflow-hidden rounded-2xl px-4 py-5 sm:my-10 sm:px-5 md:flex-row md:items-center md:justify-between md:gap-6 md:px-7">
       <p className="shrink-0 text-xs font-medium uppercase tracking-[0.16em] text-text-secondary">
         Technologies & Tools
@@ -23,5 +25,6 @@ export function TechStackStrip() {
         <span className="shrink-0 px-2 text-sm text-text-muted">and more</span>
       </div>
     </GlassPanel>
+    </ScrollReveal>
   );
 }

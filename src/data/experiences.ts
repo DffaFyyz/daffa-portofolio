@@ -1,7 +1,9 @@
-import codeavourCertificate from "../assets/experiences/codeavour-certif.png";
+import codeavourCertificate from "../assets/experiences/codeavour-certif.webp";
+import codeavourThumbnail from "../assets/experiences/codeavour-certif-thumbnail.webp";
 import himtiPhoto from "../assets/experiences/himti2.jpeg";
 
 export type ExperienceImage = {
+   thumbnailSrc?: string;
    src?: string;
    alt: string;
    label: string;
@@ -9,6 +11,7 @@ export type ExperienceImage = {
 };
 
 export type Experience = {
+   category: string;
    period: string;
    role: string;
    organization: string;
@@ -21,7 +24,8 @@ export type Experience = {
 
 export const experiences: Experience[] = [
    {
-      period: "May 2026",
+       period: "May 2026",
+       category: "Volunteer",
       role: "Volunteer",
       organization: "Codeavour 7.0 International",
       location: "BINUS University Alam Sutera, Indonesia",
@@ -35,7 +39,8 @@ export const experiences: Experience[] = [
       tags: ["Track 1 PIC", "Competition Support", "Event Ops"],
       images: [
          {
-            src: codeavourCertificate,
+              src: codeavourCertificate,
+             thumbnailSrc: codeavourThumbnail,
             label: "Certificate",
             alt: "Codeavour 7.0 International certificate of recognition for Daffa Fayyaz Erzeltra",
             fit: "contain",
@@ -51,7 +56,8 @@ export const experiences: Experience[] = [
       ],
    },
    {
-      period: "Mar 2025 - Feb 2026",
+       period: "Mar 2025 - Feb 2026",
+       category: "Organization",
       role: "Web Development Manager",
       organization: "HIMTI BINUS University",
       location: "Hybrid",
@@ -84,7 +90,8 @@ export const experiences: Experience[] = [
       ],
    },
    {
-      period: "Jan 2024 - Mar 2025",
+       period: "Jan 2024 - Mar 2025",
+       category: "Contract",
       role: "Back End Developer",
       organization: "PT Satrio Gemilang Perkasa",
       location: "Hybrid · Contract",
@@ -108,7 +115,8 @@ export const experiences: Experience[] = [
       ],
    },
    {
-      period: "Aug 2023 - Oct 2023",
+       period: "Aug 2023 - Oct 2023",
+       category: "Internship",
       role: "Web Developer Intern",
       organization: "PT PLN (Persero)",
       location: "PLN ULTG Tangerang Selatan · On-site",

@@ -1,16 +1,19 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { AnimatePresence, LayoutGroup } from "framer-motion";
 import { projects } from "../../data/projects";
 import type { Project } from "../../data/projects";
 import { cn } from "../../lib/utils";
 import { ProjectCard } from "../projects/ProjectCard";
 import { ProjectDetailModal } from "../projects/ProjectDetailModal";
 import { SectionHeader } from "../ui/SectionHeader";
+import { ScrollReveal } from "../ui/ScrollReveal";
 
 export function SelectedProjects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const closeProject = useCallback(() => setSelectedProject(null), []);
 
   return (
-    <>
+    <LayoutGroup id="selected-projects">
       <section id="projects" className="relative z-10 py-20 sm:py-28 lg:py-32">
         <div className="mb-12">
           <SectionHeader
@@ -30,16 +33,22 @@ export function SelectedProjects() {
                 projects.length === 5 && index === 4 && "lg:col-start-2 lg:translate-x-[calc(50%+0.75rem)]",
               )}
             >
-              <ProjectCard
+              <ScrollReveal delay={(index % 3) * 0.08} className="h-full">
+                <ProjectCard
                 project={project}
                 index={index}
                 onSelect={setSelectedProject}
-              />
+                />
+              </ScrollReveal>
             </div>
           ))}
         </div>
       </section>
-      <ProjectDetailModal project={selectedProject} onClose={() => setSelectedProject(null)} />
-    </>
+      <AnimatePresence>
+        {selectedProject && (
+          <ProjectDetailModal key={selectedProject.slug} project={selectedProject} onClose={closeProject} />
+        )}
+      </AnimatePresence>
+    </LayoutGroup>
   );
 }

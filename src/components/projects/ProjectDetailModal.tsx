@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useIsPresent, useReducedMotion } from "framer-motion";
 import { createPortal } from "react-dom";
 import { ExternalLink, X } from "lucide-react";
 import type { Project } from "../../data/projects";
@@ -6,55 +7,47 @@ import { cn } from "../../lib/utils";
 import { Badge } from "../ui/Badge";
 
 type ProjectDetailModalProps = {
-  project: Project | null;
+  project: Project;
   onClose: () => void;
 };
 
 export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const reduceMotion = useReducedMotion();
+  const isPresent = useIsPresent();
 
   useEffect(() => {
-    setActiveImageIndex(0);
-  }, [project?.slug]);
-
-  useEffect(() => {
-    if (!project) {
-      return;
-    }
-
+    const dialog = dialogRef.current!;
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
+    dialog.showModal();
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
+      dialog.close();
+      trigger?.focus({ preventScroll: true });
     };
-  }, [onClose, project]);
-
-  if (!project) {
-    return null;
-  }
+  }, []);
 
   const activeImage = project.images[activeImageIndex] ?? project.images[0];
 
   return createPortal(
-    <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/88 px-3 py-4 backdrop-blur-md sm:px-5"
-      role="dialog"
-      aria-modal="true"
+    <motion.dialog
+      ref={dialogRef}
+      layoutRoot
+      className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none items-center justify-center border-0 bg-transparent p-0 text-text-primary backdrop:bg-transparent open:flex"
+      initial={{ opacity: reduceMotion ? 1 : 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.35 }}
       aria-label={`${project.title} project details`}
-      onClick={onClose}
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
     >
+      <div className="absolute inset-0 bg-black/88 backdrop-blur-md" aria-hidden="true" onClick={onClose} />
       <div
-        className="max-h-[calc(100vh-2rem)] w-full max-w-6xl overflow-y-auto rounded-2xl border border-white/14 bg-black shadow-[0_30px_90px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.10)]"
+        className="relative mx-3 max-h-[calc(100dvh-2rem)] w-full max-w-6xl overflow-y-auto rounded-2xl border border-white/14 bg-black shadow-[0_30px_90px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.10)] sm:mx-5"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-white/10 bg-black/88 px-4 py-3 backdrop-blur-md sm:px-5">
@@ -68,6 +61,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
           </div>
           <button
             type="button"
+            autoFocus
             className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/12 bg-black/70 text-text-primary transition hover:bg-white/[0.06]"
             aria-label="Close project details"
             onClick={onClose}
@@ -80,9 +74,11 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
           <div className="min-w-0">
             <div className="overflow-hidden rounded-xl border border-white/12 bg-[#030303] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
               <div className="flex aspect-[1.35] items-center justify-center sm:aspect-[1.65]">
-                <img
-                  src={activeImage.src}
-                  alt={activeImage.alt}
+                <motion.img
+                  layoutId={reduceMotion ? undefined : `project-image-${project.slug}`}
+                  transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  src={isPresent ? activeImage.src : project.images[0].src}
+                  alt={isPresent ? activeImage.alt : project.images[0].alt}
                   className="h-full w-full object-contain p-2 sm:p-3"
                 />
               </div>
@@ -94,6 +90,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                   <button
                     key={image.label}
                     type="button"
+                    aria-pressed={imageIndex === activeImageIndex}
                     className={cn(
                       "overflow-hidden rounded-xl border bg-black text-left transition",
                       imageIndex === activeImageIndex
@@ -121,7 +118,12 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
             ) : null}
           </div>
 
-          <div className="min-w-0 lg:py-1">
+          <motion.div
+            className="min-w-0 lg:py-1"
+            initial={{ opacity: reduceMotion ? 1 : 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: reduceMotion ? 0 : 0.2, delay: reduceMotion ? 0 : 0.2 }}
+          >
             <Badge>{project.status}</Badge>
             <h2 className="mt-5 text-3xl font-normal leading-tight text-text-primary sm:text-4xl">
               {project.title}
@@ -172,10 +174,10 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 ))}
               </div>
             ) : null}
-          </div>
+          </motion.div>
         </div>
       </div>
-    </div>,
+    </motion.dialog>,
     document.body,
   );
 }

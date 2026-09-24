@@ -1,7 +1,8 @@
-import profileImage from "../../assets/profile.png";
+import profileImage from "../../assets/profile.webp";
 import { personal } from "../../data/personal";
 import { GlassPanel } from "../ui/GlassPanel";
 import { SectionHeader } from "../ui/SectionHeader";
+import { ScrollReveal } from "../ui/ScrollReveal";
 
 export function AboutSection() {
    return (
@@ -13,9 +14,12 @@ export function AboutSection() {
                      eyebrow="About Me"
                      title="Building with curiosity, clarity, and care."
                   />
+                  <ScrollReveal delay={0.08}>
                   <p className="mt-7 text-base leading-8 text-text-secondary sm:mt-8 sm:text-lg sm:leading-9">
                      {personal.about}
                   </p>
+                  </ScrollReveal>
+                  <ScrollReveal delay={0.12}>
                   <div className="mt-8 overflow-hidden rounded-xl border border-white/12 bg-black/78 font-mono shadow-[0_18px_42px_rgba(0,0,0,0.54),inset_0_1px_0_rgba(255,255,255,0.08)]">
                      <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.035] px-4 py-2 text-[11px] text-text-muted">
                         <div className="flex min-w-0 items-center gap-2">
@@ -43,9 +47,10 @@ export function AboutSection() {
                         <span>binus / machine-learning / systems</span>
                      </div>
                   </div>
+                  </ScrollReveal>
                </div>
 
-               <div className="mx-auto w-full max-w-[18rem] sm:max-w-sm lg:mr-0">
+               <ScrollReveal delay={0.16} className="mx-auto w-full max-w-[18rem] sm:max-w-sm lg:mr-0">
                   <div
                      className="group/profile relative aspect-[0.82] overflow-hidden rounded-2xl border border-white/12 bg-black shadow-[0_24px_70px_rgba(0,0,0,0.62),inset_0_1px_0_rgba(255,255,255,0.12)] transition duration-500 hover:border-white/22 hover:shadow-[0_0_42px_rgba(255,255,255,0.13),0_28px_76px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.16)] sm:aspect-[0.78]"
                      tabIndex={0}
@@ -67,7 +72,7 @@ export function AboutSection() {
                         <p className="mt-1 text-sm text-text-primary">Daffa Fayyaz Erzeltra</p>
                      </div>
                   </div>
-               </div>
+               </ScrollReveal>
             </div>
          </GlassPanel>
       </section>

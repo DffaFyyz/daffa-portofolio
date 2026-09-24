@@ -1,4 +1,5 @@
 import { cn } from "../../lib/utils";
+import { ScrollReveal } from "./ScrollReveal";
 
 type SectionHeaderProps = {
   eyebrow?: string;
@@ -16,7 +17,7 @@ export function SectionHeader({
   className,
 }: SectionHeaderProps) {
   return (
-    <div
+    <ScrollReveal
       className={cn(
         "max-w-2xl",
         align === "center" && "mx-auto text-center",
@@ -34,6 +35,6 @@ export function SectionHeader({
       {description ? (
         <p className="mt-4 text-base leading-7 text-text-secondary">{description}</p>
       ) : null}
-    </div>
+    </ScrollReveal>
   );
 }

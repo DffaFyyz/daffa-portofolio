@@ -13,6 +13,37 @@ const navItems = [
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState("");
+
+  useEffect(() => {
+    let frame = 0;
+    const updateActiveSection = () => {
+      frame = 0;
+      const threshold = Math.min(160, window.innerHeight * 0.3);
+      let current = "";
+      for (const item of navItems) {
+        const section = document.getElementById(item.href.slice(1));
+        if (section && section.getBoundingClientRect().top <= threshold) {
+          current = item.href;
+        }
+      }
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = "#contact";
+      }
+      setActiveHref(current);
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveSection);
+    };
+    updateActiveSection();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isOpen) {
@@ -55,8 +86,12 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
+              aria-current={activeHref === item.href ? "location" : undefined}
               className={cn(
-                "shrink-0 rounded-lg px-2.5 py-2 text-sm text-text-secondary transition hover:bg-black/60 hover:text-text-primary",
+                "relative shrink-0 rounded-lg px-2.5 py-2 text-sm transition-colors duration-200 hover:bg-black/60 hover:text-text-primary after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-px after:origin-center after:bg-white/60 after:transition-transform after:duration-200",
+                activeHref === item.href
+                  ? "text-text-primary after:scale-x-100"
+                  : "text-text-secondary after:scale-x-0",
               )}
             >
               {item.label}
@@ -80,6 +115,7 @@ export function Navbar() {
 
         <div
           id="mobile-navigation"
+          inert={!isOpen}
           className={cn(
             "absolute inset-x-0 top-[calc(100%+0.5rem)] overflow-hidden rounded-2xl border border-white/12 bg-black/88 p-2 shadow-[0_22px_54px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-md transition md:hidden",
             isOpen
@@ -91,7 +127,13 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="block rounded-xl px-4 py-3 text-sm text-text-secondary transition hover:bg-white/[0.045] hover:text-text-primary"
+              aria-current={activeHref === item.href ? "location" : undefined}
+              className={cn(
+                "relative block rounded-xl px-4 py-3 text-sm transition-colors duration-200 hover:bg-white/[0.045] hover:text-text-primary after:absolute after:inset-x-4 after:bottom-1 after:h-px after:origin-left after:bg-white/40 after:transition-transform after:duration-200",
+                activeHref === item.href
+                  ? "text-text-primary after:scale-x-100"
+                  : "text-text-secondary after:scale-x-0",
+              )}
               onClick={() => setIsOpen(false)}
             >
               {item.label}

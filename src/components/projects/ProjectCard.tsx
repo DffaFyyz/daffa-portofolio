@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import type { Project } from "../../data/projects";
 import { Badge } from "../ui/Badge";
 import { GlassPanel } from "../ui/GlassPanel";
@@ -11,13 +12,17 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
   const primaryImage = project.images[0];
+  const reduceMotion = useReducedMotion();
 
   return (
     <article className="group h-full">
       <button
         type="button"
         className="block h-full w-full text-left"
-        onClick={() => onSelect?.(project)}
+        onClick={(event) => {
+          event.currentTarget.focus({ preventScroll: true });
+          onSelect?.(project);
+        }}
         aria-label={`Open details for ${project.title}`}
       >
         <GlassPanel className="flex h-full flex-col overflow-hidden rounded-2xl p-3.5 transition duration-300 group-hover:-translate-y-1 group-hover:bg-white/[0.05] sm:p-4">
@@ -26,7 +31,9 @@ export function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
               {String(index + 1).padStart(2, "0")}
             </span>
 
-            <img
+            <motion.img
+              layoutId={reduceMotion ? undefined : `project-image-${project.slug}`}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               src={primaryImage.src}
               alt={primaryImage.alt}
               className="h-full w-full object-contain p-2.5 sm:p-3"

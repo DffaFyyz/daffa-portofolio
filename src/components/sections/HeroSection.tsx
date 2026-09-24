@@ -2,16 +2,18 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowDownToLine } from "lucide-react";
 import { personal } from "../../data/personal";
 import { Button } from "../ui/Button";
+import { openingHoldSeconds, shouldShowOpening } from "../ui/OpeningReveal";
 
 export function HeroSection() {
    const reduceMotion = useReducedMotion();
+   const openingDelay = shouldShowOpening() ? openingHoldSeconds : 0;
    const easeOut = [0.22, 1, 0.36, 1] as const;
    const motionProps = reduceMotion
       ? {}
       : {
          initial: { opacity: 0, y: 18 },
          animate: { opacity: 1, y: 0 },
-         transition: { duration: 0.7, ease: easeOut },
+         transition: { duration: 0.85, delay: openingDelay, ease: easeOut },
       };
 
    return (
