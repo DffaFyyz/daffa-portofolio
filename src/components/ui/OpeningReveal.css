@@ -9,7 +9,7 @@
   inset: 0;
   pointer-events: auto;
   background: black;
-  animation: uncover .34s 1s ease-in-out both;
+  animation: uncover .45s 1.36s ease-in-out both;
 }
 
 .opening > * {
@@ -18,27 +18,27 @@
 }
 
 .opening-seed {
-  animation: seed .24s ease-out both;
+  animation: seed .3s ease-out both;
 }
 
 .opening-orbit {
   width: clamp(9rem, 22vmin, 12rem);
   overflow: visible;
-  animation: orbit-turn .9s .15s linear both;
+  animation: orbit-turn 1.22s .19s linear both;
 }
 
 .opening-orbit circle {
-  animation: bloom .45s .15s var(--ease-out) both;
+  animation: bloom .55s .19s var(--ease-out) both;
 }
 
 .opening-orbit g:nth-child(even) circle {
-  animation-delay: .185s;
+  animation-delay: .235s;
   opacity: .58;
 }
 
 .opening-mark {
   --mark-scale: 1.55;
-  animation: dock 1.5s both;
+  animation: dock 2s both;
 }
 
 @media (max-width: 640px), (max-height: 640px) {
@@ -52,16 +52,16 @@
 }
 
 .opening ~ header nav {
-  animation: open-glass .32s 1.17s cubic-bezier(.45, 0, .2, 1) backwards;
+  animation: open-glass .42s 1.56s cubic-bezier(.45, 0, .2, 1) backwards;
 }
 
 .opening ~ main .masthead > span {
-  animation: introduce .42s 1.03s var(--ease-out) backwards;
+  animation: introduce .54s 1.38s var(--ease-out) backwards;
 }
 
-.opening ~ main .masthead > span:last-child { animation-delay: 1.08s; }
-.opening ~ main .hero-actions { animation: introduce .33s 1.16s var(--ease-out) backwards; }
-.opening ~ main .hero-meta { animation: uncover .26s 1.23s ease-out reverse backwards; }
+.opening ~ main .masthead > span:last-child { animation-delay: 1.45s; }
+.opening ~ main .hero-actions { animation: introduce .44s 1.55s var(--ease-out) backwards; }
+.opening ~ main .hero-meta { animation: uncover .35s 1.64s ease-out reverse backwards; }
 
 @keyframes seed {
   from { opacity: 0; transform: scale(.35); }
@@ -86,12 +86,12 @@
 }
 
 @keyframes dock {
-  0%, 26% {
+  0%, 22% {
     opacity: 0;
     transform: translate(0, 0) scale(.75);
     animation-timing-function: var(--ease-out);
   }
-  48%, 60% {
+  42%, 62% {
     opacity: 1;
     transform: translate(0, 0) scale(var(--mark-scale));
     animation-timing-function: cubic-bezier(.65, 0, .15, 1);
