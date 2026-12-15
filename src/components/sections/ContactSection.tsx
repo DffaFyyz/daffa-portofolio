@@ -1,48 +1,34 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { personal } from "../../data/personal";
-import { GlassPanel } from "../ui/GlassPanel";
-import { ScrollReveal } from "../ui/ScrollReveal";
-
-const links = [
-  { label: "Email", value: personal.email, href: `mailto:${personal.email}`, icon: Mail },
-  { label: "LinkedIn", value: "LinkedIn", href: personal.linkedin, icon: Linkedin },
-  { label: "GitHub", value: "GitHub", href: personal.github, icon: Github },
-];
 
 export function ContactSection() {
   return (
-    <section id="contact" className="relative z-10 pb-24 pt-20 sm:pb-28 sm:pt-28">
-      <GlassPanel className="mx-auto max-w-5xl rounded-2xl p-5 text-center sm:p-12 lg:p-14">
-        <ScrollReveal>
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-text-muted">Contact</p>
-        <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-normal leading-tight text-text-primary sm:text-6xl">
-          Curious about what we can create together?
-        </h2>
-        </ScrollReveal>
-        <div className="mt-10 grid gap-3 sm:grid-cols-3">
-          {links.map((link, index) => {
-            const Icon = link.icon;
-            return (
-              <ScrollReveal key={link.label} delay={0.08 * index} className="min-w-0">
-              <a
-                href={link.href}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                className="group flex h-full min-w-0 items-center justify-between gap-3 rounded-xl border border-white/12 bg-white/[0.025] px-4 py-4 text-left transition hover:bg-white/[0.055]"
-              >
-                <span className="min-w-0">
-                  <span className="block text-xs uppercase tracking-[0.14em] text-text-muted">
-                    {link.label}
-                  </span>
-                  <span className="mt-1 block break-words text-sm text-text-primary">{link.value}</span>
-                </span>
-                <Icon className="h-5 w-5 text-text-secondary transition group-hover:text-text-primary" aria-hidden="true" />
-              </a>
-              </ScrollReveal>
-            );
-          })}
-        </div>
-      </GlassPanel>
+    <section
+      id="contact"
+      aria-label="Contact"
+      className="relative isolate flex min-h-[max(26rem,calc(100lvh-22rem))] flex-col items-center justify-center overflow-hidden px-4 py-20 text-center"
+    >
+      <div aria-hidden="true" className="silk -z-10 rotate-180 opacity-50 [mask-image:linear-gradient(transparent,black_32%,black_65%,transparent)]" />
+      <p className="flex items-center gap-3 text-sm text-text-secondary sm:text-base">
+        <span className="size-1.5 rounded-full bg-white ring-4 ring-white/10" aria-hidden="true" />
+        {personal.availability}
+      </p>
+      <h2 className="mt-6 max-w-full font-heading text-[clamp(1.5rem,8vw,6.75rem)] leading-tight tracking-[-.05em] [overflow-wrap:anywhere]">
+        <a
+          className="relative inline-block after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:scale-x-100"
+          href={`mailto:${personal.email}`}
+        >
+          {personal.email}
+        </a>
+      </h2>
+      <div className="mt-6 flex gap-8">
+        <a className="text-link" href={personal.github} target="_blank" rel="noreferrer">
+          GitHub <ArrowUpRight aria-hidden="true" />
+        </a>
+        <a className="text-link" href={personal.linkedin} target="_blank" rel="noreferrer">
+          LinkedIn <ArrowUpRight aria-hidden="true" />
+        </a>
+      </div>
     </section>
   );
 }

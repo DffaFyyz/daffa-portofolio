@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Monogram } from "../components/ui/Monogram";
 import { personal } from "../data/personal";
-import { cn } from "../lib/utils";
+import { cn, trackReflection } from "../lib/utils";
 
 const navItems = [
   { label: "About", href: "#about" },
@@ -14,12 +15,14 @@ const navItems = [
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeHref, setActiveHref] = useState("");
+  const navRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let frame = 0;
     const updateActiveSection = () => {
       frame = 0;
-      const threshold = Math.min(160, window.innerHeight * 0.3);
+      const threshold = Math.max(116, Math.min(180, window.innerHeight * 0.3));
       let current = "";
       for (const item of navItems) {
         const section = document.getElementById(item.href.slice(1));
@@ -53,63 +56,77 @@ export function Navbar() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsOpen(false);
+        toggleRef.current?.focus();
       }
     };
-
+    const dismissOutside = (event: Event) => {
+      if (event.target instanceof Node && !navRef.current?.contains(event.target)) setIsOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const close = () => setIsOpen(false);
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+      desktop.removeEventListener("change", close);
     };
   }, [isOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 px-3 sm:top-5 sm:px-4">
+    <header className="pointer-events-none fixed inset-x-0 top-4 z-50 px-4 sm:top-6">
       <nav
+        ref={navRef}
+        onPointerMove={trackReflection}
         aria-label="Primary navigation"
-        className="relative mx-auto flex min-h-14 max-w-5xl items-center gap-2 rounded-2xl border border-white/12 bg-black/82 px-3 shadow-[0_18px_46px_rgba(0,0,0,0.70),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md sm:min-h-16 sm:gap-4 sm:px-5"
+        className="glass pointer-events-auto relative mx-auto flex min-h-14 max-w-2xl items-center rounded-2xl px-2 md:min-h-[62px] md:pr-3"
       >
         <a
           href="#top"
-          className="flex min-w-0 shrink-0 items-center gap-3"
+          aria-label={`${personal.name}, back to top`}
+          className="flex min-h-11 items-center gap-3 px-2 md:px-3"
           onClick={() => setIsOpen(false)}
         >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/12 bg-black/65 text-xs font-semibold text-text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] sm:h-9 sm:w-9 sm:text-sm">
-            {personal.initials}
-          </span>
-          <span className="hidden truncate text-sm font-semibold text-text-primary md:block">
-            {personal.name}
-          </span>
+          <Monogram />
+          <span className="font-heading text-sm font-medium tracking-tight md:hidden">{personal.name}</span>
         </a>
-        <div className="hidden min-w-0 flex-1 items-center justify-end gap-3 md:flex md:gap-7">
+        <span className="mx-3 hidden h-5 w-px bg-white/15 md:block" aria-hidden="true" />
+        <div className="hidden flex-1 items-center justify-between md:flex">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
               aria-current={activeHref === item.href ? "location" : undefined}
               className={cn(
-                "relative shrink-0 rounded-lg px-2.5 py-2 text-sm transition-colors duration-200 hover:bg-black/60 hover:text-text-primary after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-px after:origin-center after:bg-white/60 after:transition-transform after:duration-200",
+                "relative flex min-h-11 items-center gap-2 px-3 text-sm transition-colors hover:text-white after:absolute after:inset-x-3 after:bottom-1 after:h-px after:bg-white/70 after:transition-transform after:duration-300",
+                item.href === "#contact" && "font-medium text-white",
                 activeHref === item.href
                   ? "text-text-primary after:scale-x-100"
                   : "text-text-secondary after:scale-x-0",
               )}
             >
               {item.label}
+              {item.href === "#contact" && <ArrowUpRight size={15} aria-hidden="true" />}
             </a>
           ))}
         </div>
         <button
+          ref={toggleRef}
           type="button"
-          className="ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/12 bg-black/65 text-text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition hover:bg-black/80 md:hidden"
+          className="ml-auto grid size-11 shrink-0 place-items-center md:hidden"
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
           onClick={() => setIsOpen((current) => !current)}
         >
           {isOpen ? (
-            <X className="h-4 w-4" aria-hidden="true" />
+            <X className="size-5" aria-hidden="true" />
           ) : (
-            <Menu className="h-4 w-4" aria-hidden="true" />
+            <Menu className="size-5" aria-hidden="true" />
           )}
         </button>
 
@@ -117,7 +134,7 @@ export function Navbar() {
           id="mobile-navigation"
           inert={!isOpen}
           className={cn(
-            "absolute inset-x-0 top-[calc(100%+0.5rem)] overflow-hidden rounded-2xl border border-white/12 bg-black/88 p-2 shadow-[0_22px_54px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-md transition md:hidden",
+            "absolute inset-x-0 top-[calc(100%+0.5rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-[#101010] px-5 py-2 shadow-glass transition duration-200 md:hidden",
             isOpen
               ? "pointer-events-auto translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-2 opacity-0",
@@ -129,14 +146,15 @@ export function Navbar() {
               href={item.href}
               aria-current={activeHref === item.href ? "location" : undefined}
               className={cn(
-                "relative block rounded-xl px-4 py-3 text-sm transition-colors duration-200 hover:bg-white/[0.045] hover:text-text-primary after:absolute after:inset-x-4 after:bottom-1 after:h-px after:origin-left after:bg-white/40 after:transition-transform after:duration-200",
+                "flex min-h-14 items-center justify-between border-b border-white/10 font-heading text-xl tracking-tight last:border-none hover:text-white",
                 activeHref === item.href
-                  ? "text-text-primary after:scale-x-100"
-                  : "text-text-secondary after:scale-x-0",
+                  ? "text-white"
+                  : "text-text-secondary",
               )}
               onClick={() => setIsOpen(false)}
             >
               {item.label}
+              {activeHref === item.href && <span className="size-1.5 rounded-full bg-white" />}
             </a>
           ))}
         </div>

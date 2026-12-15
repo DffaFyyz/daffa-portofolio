@@ -1,54 +1,62 @@
 import { useCallback, useState } from "react";
-import { AnimatePresence, LayoutGroup } from "framer-motion";
-import { projects } from "../../data/projects";
-import type { Project } from "../../data/projects";
-import { cn } from "../../lib/utils";
-import { ProjectCard } from "../projects/ProjectCard";
+import { AnimatePresence } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { personal } from "../../data/personal";
+import { projects, type Project } from "../../data/projects";
+import { trackReflection } from "../../lib/utils";
+import { ProjectCard, ProjectPreview } from "../projects/ProjectCard";
 import { ProjectDetailModal } from "../projects/ProjectDetailModal";
-import { SectionHeader } from "../ui/SectionHeader";
-import { ScrollReveal } from "../ui/ScrollReveal";
 
 export function SelectedProjects() {
+  const [preview, setPreview] = useState(projects[0]);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const closeProject = useCallback(() => setSelectedProject(null), []);
 
   return (
-    <LayoutGroup id="selected-projects">
-      <section id="projects" className="relative z-10 py-20 sm:py-28 lg:py-32">
-        <div className="mb-12">
-          <SectionHeader
-            eyebrow="Selected Projects"
-            title="A focused collection of work and product experiments."
-            description="A selection of projects that reflect my focus on product thinking, technical execution, and real-world workflows."
-            align="center"
-            className="mx-auto"
-          />
-        </div>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <div
+    <section id="projects" aria-labelledby="projects-title" className="chapter">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 sm:mb-12">
+        <h2 id="projects-title" className="section-title">Selected projects</h2>
+        <a className="text-link" href={personal.github} target="_blank" rel="noreferrer">
+          More on GitHub <ArrowUpRight aria-hidden="true" />
+        </a>
+      </div>
+      <div className="project-browser">
+        <div className="project-index">
+          {projects.map((project) => (
+            <ProjectCard
               key={project.slug}
-              className={cn(
-                projects.length === 5 && index === 3 && "lg:col-start-1 lg:translate-x-[calc(50%+0.75rem)]",
-                projects.length === 5 && index === 4 && "lg:col-start-2 lg:translate-x-[calc(50%+0.75rem)]",
-              )}
-            >
-              <ScrollReveal delay={(index % 3) * 0.08} className="h-full">
-                <ProjectCard
-                project={project}
-                index={index}
-                onSelect={setSelectedProject}
-                />
-              </ScrollReveal>
-            </div>
+              project={project}
+              active={project === preview}
+              onPreview={setPreview}
+              onSelect={setSelectedProject}
+            />
           ))}
         </div>
-      </section>
+        <button
+          type="button"
+          className="project-stage"
+          onPointerMove={trackReflection}
+          aria-label={`Open details for ${preview.title}`}
+          aria-haspopup="dialog"
+          onClick={(event) => {
+            event.currentTarget.focus({ preventScroll: true });
+            setSelectedProject(preview);
+          }}
+        >
+          {projects.map((project) => (
+            <span key={project.slug} className="project-slide" aria-hidden={project !== preview}>
+              <ProjectPreview project={project} />
+              <span className="mt-6 block max-w-[55ch] text-pretty leading-7 text-text-secondary">{project.summary}</span>
+              <span className="mt-3 block font-mono text-xs leading-6 text-text-muted">{project.tags.join(" / ")}</span>
+            </span>
+          ))}
+        </button>
+      </div>
       <AnimatePresence>
         {selectedProject && (
           <ProjectDetailModal key={selectedProject.slug} project={selectedProject} onClose={closeProject} />
         )}
       </AnimatePresence>
-    </LayoutGroup>
+    </section>
   );
 }

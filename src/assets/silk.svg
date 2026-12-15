@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="shade" x2=".08" y2="1">
+      <stop stop-color="#909090"/><stop offset=".1" stop-color="#343434"/><stop offset=".8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#777"/><stop offset=".5" stop-color="#141414"/><stop offset="1" stop-color="#888"/>
+    </linearGradient>
+    <path id="fold" d="M-80 500Q80 200 410 418T1040 430Q1350 100 1520 354L1520 920H-80"/>
+  </defs>
+  <use href="#fold" fill="url(#shade)" stroke="url(#edge)"/>
+  <use href="#fold" fill="url(#shade)" stroke="url(#edge)" opacity=".5" transform="translate(1470 150) scale(-1 .8)"/>
+  <use href="#fold" fill="url(#shade)" stroke="url(#edge)" opacity=".4" transform="translate(-20 155) scale(1.04 .96)"/>
+</svg>

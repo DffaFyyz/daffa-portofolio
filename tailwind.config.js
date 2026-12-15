@@ -12,8 +12,8 @@ export default {
         },
         text: {
           primary: "#F5F5F5",
-          secondary: "rgba(255, 255, 255, 0.62)",
-          muted: "rgba(255, 255, 255, 0.42)"
+          secondary: "#bcbcbc",
+          muted: "#999999"
         }
       },
       fontFamily: {

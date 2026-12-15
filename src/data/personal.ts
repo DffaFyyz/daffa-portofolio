@@ -1,21 +1,29 @@
+const firstName = "Daffa";
+const middleName = "Fayyaz";
+const lastName = "Erzeltra";
+const focus = "Full-stack development, CI/CD, machine learning, deep learning and agentic AI";
+
 export const personal = {
-   name: "Daffa Fayyaz Erzeltra",
+   firstName,
+   middleName,
+   lastName,
+   name: `${firstName} ${middleName} ${lastName}`,
    initials: "DF",
-   role: "Backend-Focused Full-Stack Developer",
+   role: "Tech Enthusiasts",
    headline: "Building backend-driven products and AI-powered solutions.",
    summary:
-      "Computer Science student at BINUS University with a passion for building scalable systems, clean APIs, and intelligent experiences. Web Development Manager at HIMTI BINUS.",
+      "Computer Science student at BINUS University and former Web Development Manager at HIMTI BINUS. My work spans backend development and machine learning.",
    about:
-      "My interest in technology started from curiosity about servers, networking, and how digital systems connect people. That curiosity grew through software engineering in vocational high school, real-world development projects, and my current journey as a Computer Science student at BINUS University. Now, I’m diving deeper into AI, machine learning, and intelligent systems while continuing to build practical web products. I like to see myself as someone who keeps adapting with technology, curious enough to explore, patient enough to learn, and excited enough to keep building.",
+      "My interest in technology started from curiosity about servers, networking, and how digital systems connect people. That curiosity grew through software engineering in vocational high school, real-world development projects, and my current journey as a Computer Science student at BINUS University.\n\nNow, I'm diving deeper into AI, machine learning, and intelligent systems while continuing to build practical web products. I like to see myself as someone who keeps adapting with technology, curious enough to explore, patient enough to learn, and excited enough to keep building.",
    location: "Jakarta, Indonesia",
    timezone: "GMT+7",
    education: "Computer Science, BINUS University",
-   focus: "Backend Engineering, AI-Powered Solutions",
+   focus,
    availability: "Available for opportunities",
    availabilityDetail: "Open to interesting projects and collaborations.",
    homeSummary: [
       { label: "Role", value: "Software Developer" },
-      { label: "Focus", value: "Full-Stack Development, DevOps, Machine Learning, Deep Learning" },
+      { label: "Focus", value: focus },
       { label: "Education", value: "Computer Science, BINUS University" },
       { label: "Based in", value: "Jakarta / Tangerang, Indonesia" },
    ],

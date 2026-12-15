@@ -13,160 +13,162 @@ void main() {
 
 const fragment = `
 precision highp float;
-
-uniform float uTime;
-uniform vec2 uResolution;
 varying vec2 vUv;
+uniform float uTime;
+uniform float uAspect;
+uniform vec3 uPointer;
 
-float hash(vec2 p) {
-  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
-}
-
-float noise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(
-    mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
-    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
-    u.y
-  );
-}
-
-float fbm(vec2 p) {
-  float value = 0.0;
-  float amplitude = 0.5;
-  for (int i = 0; i < 4; i++) {
-    value += amplitude * noise(p);
-    p *= 2.02;
-    amplitude *= 0.5;
-  }
-  return value;
-}
-
-float waveSheet(vec2 uv, float base, float thickness, float scale, float speed, float offset, float side) {
-  float x = uv.x;
-  float t = uTime * speed;
-  float curve =
-    sin(x * scale + t + offset) * 0.115 +
-    sin(x * scale * 0.56 - t * 0.7 + offset * 1.5) * 0.085 +
-    sin(x * scale * 1.62 + t * 0.45 + offset * 0.8) * 0.035;
-
-  float center = base + curve;
-  float width = thickness + sin(x * 4.2 + t * 0.65 + offset) * 0.035;
-  float dist = abs(uv.y - center);
-
-  float body = smoothstep(width, 0.0, dist);
-  float crest = smoothstep(0.030, 0.0, abs(uv.y - (center + width * 0.58)));
-  float under = smoothstep(0.060, 0.0, abs(uv.y - (center - width * 0.45))) * 0.38;
-  float texture = mix(0.45, 1.05, fbm(vec2(x * 3.1 + t * 0.15, uv.y * 6.0 - t * 0.11)));
-
-  float sideMask = side > 0.0
-    ? smoothstep(0.28, 0.82, uv.x)
-    : smoothstep(0.84, 0.20, uv.x);
-
-  return (body * 0.52 + crest * 0.72 + under * 0.22) * texture * sideMask;
+// The lit edge is much narrower than the roll of cloth underneath it.
+float fold(float distanceToEdge, float width, float phase) {
+  float d = distanceToEdge / width;
+  float face = exp2(-abs(d) * (d < 0.0 ? 7.0 : 2.5));
+  float rim = exp2(-abs(d) * 31.0);
+  float thread = sin(d * 74.0 + phase) * sin(d * 39.0 - phase);
+  float ripple = sin(d * 14.0 + phase + sin(d * 7.0));
+  return face * (0.55 + 0.16 * ripple + 0.06 * thread) + 0.31 * rim;
 }
 
 void main() {
-  vec2 uv = vUv;
-  vec2 p = (gl_FragCoord.xy - 0.5 * uResolution.xy) / uResolution.y;
+  float t = uTime * 0.155;
+  float x = vUv.x;
+  float y = 1.0 - vUv.y;
+  // Lift the existing folds locally, keeping unlit areas black.
+  vec2 offset = (vec2(x, y) - uPointer.xy) * vec2(uAspect, 1.0);
+  float lift = uPointer.z * exp2(-22.0 * dot(offset, offset));
+  y += 0.032 * lift;
+  float spread = mix(0.67, 1.0, smoothstep(0.5, 1.6, uAspect));
+  float bend = sin(x * 5.4 + t) * 0.038;
+  float crest = 0.48 - 0.15 * cos(7.95 * x - 0.86 + sin(t) * 0.34) * spread
+              + 0.035 * sin(12.0 * x + t * 0.7) + bend;
+  float width = 0.14 + 0.05 * cos(9.0 * x + t);
+  float twist = sin(x * 6.5 + t * 0.72 - 0.85);
+  float back = 0.50 + spread * (0.12 * cos(8.2 * x + t * 0.4) - 0.075 * sin(5.0 * x - t));
 
-  float vignette = smoothstep(1.18, 0.18, length(p));
+  float silk = fold(y - crest, width, x * 8.0 + t);
+  silk += 0.44 * fold(y - crest + twist * 0.084, width * 0.86, x * 5.2 - t);
+  silk += 0.30 * fold(y - crest - twist * 0.16, width * 1.3, x * 7.0);
+  silk += 0.55 * fold(back - y, 0.18, x * 10.0 - t);
+  silk += 0.19 * fold(back - y + 0.07 + bend, 0.11, x * 12.0 + t);
 
-  vec2 flowUv = uv;
-  flowUv.x = uv.x * 1.18 - 0.09;
-  flowUv.x += sin(uv.y * 3.2 + uTime * 0.075) * 0.030;
-  flowUv.y += sin(uv.x * 4.1 - uTime * 0.060) * 0.026;
-
-  float lowerLeft = waveSheet(flowUv + vec2(-0.10, -0.10), 0.34, 0.155, 7.2, 0.16, 0.1, -1.0);
-  float lowerRight = waveSheet(flowUv + vec2(0.18, -0.03), 0.38, 0.175, 6.0, -0.12, 2.3, 1.0);
-  float upperRight = waveSheet(flowUv + vec2(0.12, 0.19), 0.56, 0.150, 5.2, 0.11, 4.6, 1.0);
-
-  float surface = lowerLeft * 0.72 + lowerRight * 0.64 + upperRight * 0.52;
-  surface *= smoothstep(0.04, 0.25, uv.y) * smoothstep(1.0, 0.42, uv.y) * vignette;
-
-  float faintMist = fbm(flowUv * vec2(2.0, 4.0) + vec2(uTime * 0.035, -uTime * 0.02));
-  surface += faintMist * 0.035 * smoothstep(0.0, 0.50, uv.y) * smoothstep(0.95, 0.28, uv.y);
-
-  vec3 color = vec3(surface);
-  color = pow(color, vec3(1.08));
-  color *= 1.0 - smoothstep(0.74, 1.18, length(p)) * 0.62;
-
-  gl_FragColor = vec4(color, 1.0);
+  // Keep the strongest reflections either side of the name.
+  float sides = smoothstep(0.08, 0.51, abs(x - 0.5));
+  float light = silk * (0.10 + sides * 0.61) * (1.0 + 0.65 * lift);
+  light *= smoothstep(0.05, 0.29, y) * (1.0 - smoothstep(0.59, 0.9, y));
+  gl_FragColor = vec4(vec3(light / (1.0 + light * 0.55)), 1.0);
 }
 `;
-
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 export function AnimatedBackground() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root || prefersReducedMotion()) {
+    const root = rootRef.current!;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
+
+    let renderer: Renderer;
+    try {
+      renderer = new Renderer({ depth: false, antialias: false, powerPreference: "low-power" });
+    } catch {
+      // The static silk artwork also covers devices without WebGL.
       return;
     }
-
-    const renderer = new Renderer({
-      alpha: false,
-      antialias: false,
-      dpr: Math.min(window.devicePixelRatio, 1.5),
-    });
     const { gl } = renderer;
-    gl.canvas.className = "animated-waves-canvas";
-    root.appendChild(gl.canvas);
-
     const geometry = new Triangle(gl);
+    const pointer = new Float32Array([0.5, 0.5, 0]);
     const program = new Program(gl, {
-      vertex,
-      fragment,
-      uniforms: {
-        uTime: { value: 0 },
-        uResolution: { value: [1, 1] },
-      },
+      vertex, fragment,
+      depthTest: false,
+      depthWrite: false,
+      uniforms: { uTime: { value: 0 }, uAspect: { value: 1 }, uPointer: { value: pointer } },
     });
+    if (!gl.getProgramParameter(program.program, gl.LINK_STATUS)) {
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      return;
+    }
     const mesh = new Mesh(gl, { geometry, program });
-
     let frame = 0;
-    let rafId = 0;
+    let last = 0;
+    let visible = false;
 
-    const resize = () => {
-      const width = root.clientWidth;
-      const height = root.clientHeight;
-      renderer.setSize(width, height);
-      program.uniforms.uResolution.value = [width, height];
+    const hero = root.parentElement!;
+    const mouse = window.matchMedia("(hover: hover) and (pointer: fine) and (forced-colors: none)");
+    let targetX = 0.5, targetY = 0.5, strength = 0;
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || !mouse.matches || motion.matches) return;
+      const rect = hero.getBoundingClientRect();
+      targetX = (event.clientX - rect.left) / rect.width;
+      targetY = (event.clientY - rect.top) / rect.height;
+      if (!strength) {
+        pointer[0] = targetX;
+        pointer[1] = targetY;
+      }
+      strength = 1;
     };
+    const release = () => { strength = 0; };
 
-    const render = (time: number) => {
-      frame += 1;
-      if (frame % 2 === 0) {
-        program.uniforms.uTime.value = time * 0.001;
+    const render = (now: number) => {
+      if (!last || now - last >= 1000 / 30 - 1) {
+        const dt = last ? Math.min(now - last, 80) / 1000 : 0;
+        const ease = 1 - Math.exp(-dt * 9);
+        pointer[0] += (targetX - pointer[0]) * ease;
+        pointer[1] += (targetY - pointer[1]) * ease;
+        pointer[2] += (strength - pointer[2]) * ease;
+        program.uniforms.uTime.value += dt;
+        last = now;
         renderer.render({ scene: mesh });
       }
-      rafId = window.requestAnimationFrame(render);
+      frame = requestAnimationFrame(render);
     };
 
-    resize();
-    window.addEventListener("resize", resize);
-    rafId = window.requestAnimationFrame(render);
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      last = 0;
+      strength = pointer[2] = 0;
+      if (visible && !document.hidden && !motion.matches && !gl.isContextLost()) {
+        frame = requestAnimationFrame(render);
+      }
+    };
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    const resize = new ResizeObserver(() => {
+      const { clientWidth: width, clientHeight: height } = root;
+      if (!width || !height) return;
+      renderer.dpr = Math.min(devicePixelRatio, 1.5, Math.sqrt(1_600_000 / (width * height)));
+      renderer.setSize(width, height);
+      program.uniforms.uAspect.value = width / height;
+      last = 0;
+    });
+    const lost = () => {
+      cancelAnimationFrame(frame);
       gl.canvas.remove();
-      renderer.gl.getExtension("WEBGL_lose_context")?.loseContext();
+    };
+    root.appendChild(gl.canvas);
+    resize.observe(root);
+    intersection.observe(root);
+    hero.addEventListener("pointermove", move, { passive: true });
+    hero.addEventListener("pointerleave", release);
+    window.addEventListener("blur", release);
+    window.addEventListener("scroll", release, { passive: true });
+    gl.canvas.addEventListener("webglcontextlost", lost);
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      intersection.disconnect();
+      resize.disconnect();
+      hero.removeEventListener("pointermove", move);
+      hero.removeEventListener("pointerleave", release);
+      window.removeEventListener("blur", release);
+      window.removeEventListener("scroll", release);
+      motion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+      gl.canvas.removeEventListener("webglcontextlost", lost);
+      lost();
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
   }, []);
 
-  return (
-    <div ref={rootRef} aria-hidden="true" className="fixed inset-0 z-0 overflow-hidden bg-black">
-      <div className="animated-waves-fallback" />
-      <div className="wave-vignette" />
-      <div className="wave-bottom-fade" />
-      <div className="noise-overlay" />
-    </div>
-  );
+  return <div ref={rootRef} aria-hidden="true" className="silk -z-10" />;
 }

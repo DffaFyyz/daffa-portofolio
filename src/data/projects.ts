@@ -45,7 +45,7 @@ export const projects: Project[] = [
     slug: "himti-internal-tools",
     title: "HIMTI Internal Tools",
     summary:
-      "Internal web tools for HIMTI operations, including URL shortening, user management, and organization workflows.",
+      "I built a URL shortener and account management tools for HIMTI's web division.",
     description:
       "A suite of internal tools built to support HIMTI BINUS web operations and reduce repetitive administrative work. The platform focuses on maintainable organization utilities, including a URL shortener, account management, and internal service workflows used by the web division.",
     tags: ["Internal Tools", "Web Platform", "CI/CD", "Admin System"],
@@ -83,7 +83,7 @@ export const projects: Project[] = [
     slug: "retentio",
     title: "Retentio",
     summary:
-      "Machine learning customer retention platform using XGBoost to predict churn and surface customer risk signals.",
+      "Retentio uses XGBoost to predict customer churn. Teams can review risk across the dashboard or open an individual customer record.",
     description:
       "Retentio is a machine learning based customer retention project that uses XGBoost to predict customer churn. It combines model-driven risk prediction with a product dashboard, customer records, and overview screens so churn insights can be reviewed through a clean operational interface.",
     tags: ["XGBoost", "Machine Learning", "Churn Prediction", "Dashboard"],
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     slug: "alzheimer-classification",
     title: "Alzheimer Classification",
     summary:
-      "Deep learning classification project using ResNet50 with a web prediction workflow for Alzheimer-related image analysis.",
+      "A web interface for uploading medical images and reviewing predictions from a ResNet50 model for Alzheimer classification.",
     description:
       "A deep learning medical-image classification project using ResNet50 for Alzheimer classification. The project presents the prediction workflow through a web interface with a clear home screen, upload/prediction flow, and result-oriented experience.",
     tags: ["ResNet50", "Deep Learning", "Classification", "Computer Vision"],
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     slug: "malaria-detection",
     title: "Malaria Detection",
     summary:
-      "Machine learning malaria detection project with Logistic Regression and Random Forest model options.",
+      "A web app for malaria detection with a choice of two models: Logistic Regression and Random Forest.",
     description:
       "A machine learning project for malaria detection workflows with two available model options: Logistic Regression and Random Forest. The web interface provides a clear entry point and prediction screen so users can run model-based detection through a more approachable product experience.",
     tags: ["Machine Learning", "Logistic Regression", "Random Forest", "Prediction UI"],
@@ -207,7 +207,7 @@ export const projects: Project[] = [
     slug: "tinycarehub",
     title: "TinyCareHub",
     summary:
-      "Daycare discovery and booking platform with daycare listings, booking flows, and parent-caregiver chat.",
+      "A daycare booking concept where parents can browse listings, manage bookings and chat with caregivers.",
     description:
       "TinyCareHub is a childcare service platform concept designed around daycare discovery, booking management, and direct communication. The project brings together daycare listings, booking screens, and chat-based coordination into a practical product experience for parents and daycare providers.",
     tags: ["Web App", "Booking Flow", "Chat", "Product UI"],

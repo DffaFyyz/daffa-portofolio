@@ -30,7 +30,7 @@ export const experiences: Experience[] = [
       organization: "Codeavour 7.0 International",
       location: "BINUS University Alam Sutera, Indonesia",
       description:
-         "Volunteered in the Tracks Competition Support Division for Codeavour 7.0 International, serving as the floor PIC for Track 1 and helping keep the competition flow organized for participants, organizers, and guests.",
+         "I joined the Tracks Competition Support Division as floor PIC for Track 1, one of three competition tracks. I coordinated with volunteers and organizers to guide participants and guests.",
       highlights: [
          "Managed Track 1 competition flow as a floor PIC during the event.",
          "Coordinated with participants, volunteers, and organizers across competition activities.",
@@ -62,7 +62,7 @@ export const experiences: Experience[] = [
       organization: "HIMTI BINUS University",
       location: "Hybrid",
       description:
-         "Implemented CI/CD workflows across existing HIMTI web services and new websites launched during the period, while coordinating Website Division activists and building internal tools for the organization.",
+         "Set up CI/CD for all existing HIMTI services and every new service and website we launched. I also coordinated Website Division activists and built internal tools for the team.",
       highlights: [
          "Built CI/CD coverage for existing services and newly created websites.",
          "Handled and supported HIMTI BINUS Website Division activists.",
@@ -94,9 +94,9 @@ export const experiences: Experience[] = [
        category: "Contract",
       role: "Back End Developer",
       organization: "PT Satrio Gemilang Perkasa",
-      location: "Hybrid · Contract",
+      location: "Hybrid",
       description:
-         "Developed backend infrastructure for a Loan Origination System, focusing on reliable APIs, secure data handling, and financial transaction workflows.",
+         "Built REST APIs with Express.js and PostgreSQL for a loan origination system. My work covered loan processing and secure handling of financial data.",
       highlights: [
          "Architected and implemented RESTful APIs with Express.js and PostgreSQL.",
          "Designed backend flows for loan processing and user requests.",
@@ -121,7 +121,7 @@ export const experiences: Experience[] = [
       organization: "PT PLN (Persero)",
       location: "PLN ULTG Tangerang Selatan · On-site",
       description:
-         "Digitized internal processes by developing a Visitor Management System and deploying a company profile website with Laravel.",
+         "Built a visitor management system to track facility access. I also developed and deployed a company profile website with Laravel.",
       highlights: [
          "Built a visitor management system for facility access tracking.",
          "Developed and deployed a Laravel-based company profile website.",

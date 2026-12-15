@@ -1,23 +1,32 @@
-import {
-  Braces,
-  Code2,
-  Container,
-  Database,
-  FileCode2,
-  Github,
-  Layers,
-  Server,
-  Workflow,
-} from "lucide-react";
-
-export const techStack = [
-  { name: "TypeScript", icon: FileCode2 },
-  { name: "JavaScript", icon: Braces },
-  { name: "Node.js", icon: Server },
-  { name: "Python", icon: Code2 },
-  { name: "PostgreSQL", icon: Database },
-  { name: "Redis", icon: Layers },
-  { name: "Docker", icon: Container },
-  { name: "GitHub", icon: Github },
-  { name: "APIs", icon: Workflow },
+export const techGroups = [
+  {
+    label: "Languages",
+    tools: ["TypeScript", "JavaScript", "Python", "Java", "C"],
+  },
+  {
+    label: "Frontend",
+    tools: ["React", "Tailwind CSS", "Vite"],
+  },
+  {
+    label: "Backend",
+    tools: ["Node.js", "Express.js", "Laravel", "REST APIs"],
+  },
+  {
+    label: "Data",
+    tools: ["PostgreSQL", "MySQL", "Redis"],
+  },
+  {
+    label: "CI/CD & infra",
+    tools: ["Git", "GitHub", "CI/CD pipelines", "Docker", "Linux", "Nginx"],
+  },
+  {
+    label: "Machine learning",
+    tools: ["XGBoost", "ResNet50", "Random Forest", "Logistic Regression"],
+  },
+  {
+    label: "Agentic AI",
+    tools: ["OpenCode", "Agent skills", "AGENTS.md"],
+  },
 ];
+
+export const techStack = techGroups.flatMap((group) => group.tools.map((name) => ({ name })));

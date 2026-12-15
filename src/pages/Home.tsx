@@ -17,8 +17,8 @@ export function Home() {
         <TechStackStrip />
         <ExperienceSection />
         <ResumeSection />
-        <ContactSection />
       </Container>
+      <ContactSection />
     </>
   );
 }

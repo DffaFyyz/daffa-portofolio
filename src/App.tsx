@@ -1,5 +1,5 @@
 import { BrowserRouter } from "react-router-dom";
-import { AnimatedBackground } from "./components/ui/AnimatedBackground";
+import { MotionConfig } from "framer-motion";
 import { CursorDot } from "./components/ui/CursorDot";
 import { OpeningReveal } from "./components/ui/OpeningReveal";
 import { Footer } from "./layout/Footer";
@@ -9,16 +9,16 @@ import { AppRouter } from "./routes/AppRouter";
 export default function App() {
   return (
     <BrowserRouter>
-      <OpeningReveal />
-      <AnimatedBackground />
-      <CursorDot />
-      <div className="relative z-10 min-h-screen">
+      <MotionConfig reducedMotion="user">
+        <OpeningReveal />
+        <CursorDot />
+        <a className="skip-link" href="#about">Skip introduction</a>
         <Navbar />
         <main>
           <AppRouter />
         </main>
         <Footer />
-      </div>
+      </MotionConfig>
     </BrowserRouter>
   );
 }
