@@ -91,7 +91,7 @@ export function Navbar() {
           className="flex min-h-11 items-center gap-3 px-2 md:px-3"
           onClick={() => setIsOpen(false)}
         >
-          <Monogram />
+          <span data-brand="" className="shrink-0"><Monogram /></span>
           <span className="font-heading text-sm font-medium tracking-tight md:hidden">{personal.name}</span>
         </a>
         <span className="mx-3 hidden h-5 w-px bg-white/15 md:block" aria-hidden="true" />

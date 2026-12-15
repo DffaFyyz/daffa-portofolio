@@ -1,9 +1,10 @@
 export function Monogram() {
   return (
-    <svg width="40" height="26" viewBox="0 0 40 26" fill="currentColor" aria-hidden="true">
-      <g transform="translate(5 2) skewX(-12)">
-        <path fillRule="evenodd" d="M0 0h9a11 11 0 0 1 0 22H0zm5 5v12h4A6 6 0 1 0 9 5z" />
-        <path d="M18 0h17v5H22a15 15 0 0 0-4-5zm5 9h10v5h-6v8h-5V16a14 14 0 0 0 1-7z" />
+    <svg width="56" height="24" viewBox="0 0 61 26" fill="currentColor" aria-hidden="true">
+      <g transform="translate(5.5 2) skewX(-12)" fillRule="evenodd">
+        <path d="M0 0h8a11 11 0 0 1 0 22H0zM5 5v12h3A6 6 0 0 0 8 5z" />
+        <path d="M17.5 22 27.5 0H37v22h-5v-5h-6.75L23 22zM27.5 12H32V5h-1.3z" />
+        <path d="M39.5 0H55l-1 5h-9.5v4.5H53l-1 5h-7.5V22h-5z" />
       </g>
     </svg>
   );

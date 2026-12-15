@@ -8,8 +8,8 @@ export const personal = {
    middleName,
    lastName,
    name: `${firstName} ${middleName} ${lastName}`,
-   initials: "DF",
-   role: "Tech Enthusiasts",
+   initials: "DAF",
+   role: "Probably Building Something.",
    headline: "Building backend-driven products and AI-powered solutions.",
    summary:
       "Computer Science student at BINUS University and former Web Development Manager at HIMTI BINUS. My work spans backend development and machine learning.",

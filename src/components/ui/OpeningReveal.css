@@ -1,0 +1,118 @@
+/* All entrance styles depend on the stage. Dismissing it reveals the final layout immediately. */
+.opening {
+  pointer-events: none;
+}
+
+.opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: black;
+  animation: uncover .34s 1s ease-in-out both;
+}
+
+.opening > * {
+  grid-area: 1 / 1;
+  position: relative;
+}
+
+.opening-seed {
+  animation: seed .24s ease-out both;
+}
+
+.opening-orbit {
+  width: clamp(9rem, 22vmin, 12rem);
+  overflow: visible;
+  animation: orbit-turn .9s .15s linear both;
+}
+
+.opening-orbit circle {
+  animation: bloom .45s .15s var(--ease-out) both;
+}
+
+.opening-orbit g:nth-child(even) circle {
+  animation-delay: .185s;
+  opacity: .58;
+}
+
+.opening-mark {
+  --mark-scale: 1.55;
+  animation: dock 1.5s both;
+}
+
+@media (max-width: 640px), (max-height: 640px) {
+  .opening-mark { --mark-scale: 1.4; }
+}
+
+/* Keep the destination in layout so it can be measured while the glass opens. */
+.opening ~ header [data-brand],
+.opening ~ .cursor-orbit {
+  visibility: hidden;
+}
+
+.opening ~ header nav {
+  animation: open-glass .32s 1.17s cubic-bezier(.45, 0, .2, 1) backwards;
+}
+
+.opening ~ main .masthead > span {
+  animation: introduce .42s 1.03s var(--ease-out) backwards;
+}
+
+.opening ~ main .masthead > span:last-child { animation-delay: 1.08s; }
+.opening ~ main .hero-actions { animation: introduce .33s 1.16s var(--ease-out) backwards; }
+.opening ~ main .hero-meta { animation: uncover .26s 1.23s ease-out reverse backwards; }
+
+@keyframes seed {
+  from { opacity: 0; transform: scale(.35); }
+  45%, 68% { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(.35); }
+}
+
+@keyframes bloom {
+  from { transform: translateY(0); }
+  to { transform: translateY(-60px); }
+}
+
+@keyframes orbit-turn {
+  0% { opacity: 0; transform: rotate(-25deg); }
+  8% { opacity: 1; }
+  66% {
+    transform: rotate(28deg);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  100% { transform: rotate(108deg) scale(1.22); opacity: 0; }
+}
+
+@keyframes dock {
+  0%, 26% {
+    opacity: 0;
+    transform: translate(0, 0) scale(.75);
+    animation-timing-function: var(--ease-out);
+  }
+  48%, 60% {
+    opacity: 1;
+    transform: translate(0, 0) scale(var(--mark-scale));
+    animation-timing-function: cubic-bezier(.65, 0, .15, 1);
+  }
+  98%, 100% {
+    opacity: 1;
+    transform: translate(var(--dock-x), var(--dock-y)) scale(1);
+  }
+}
+
+@keyframes uncover {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes open-glass {
+  from { opacity: 0; clip-path: inset(0 calc(100% - 5rem) 0 0 round 1rem); }
+  to { opacity: 1; clip-path: inset(0 0 0 0 round 1rem); }
+}
+
+@keyframes introduce {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}

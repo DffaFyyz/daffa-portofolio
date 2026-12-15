@@ -1,11 +1,7 @@
 import { useEffect, useRef } from "react";
+import { OrbitDots } from "./OrbitDots";
 
 const motionQuery = "(hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-reduced-motion: no-preference)";
-const dots = Array.from({ length: 16 }, (_, i) => (
-  <g key={i} transform={`rotate(${i * 22.5})`}>
-    <circle cy="-14" r={i % 4 === 0 ? 1.5 : 1.05} />
-  </g>
-));
 
 export function CursorDot() {
   const orbitRef = useRef<SVGSVGElement>(null);
@@ -115,7 +111,7 @@ export function CursorDot() {
 
   return (
     <svg ref={orbitRef} className="cursor-orbit" viewBox="-24 -24 48 48" aria-hidden="true">
-      {dots}
+      <OrbitDots />
     </svg>
   );
 }
