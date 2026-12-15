@@ -1,13 +1,21 @@
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Github, Globe2, Linkedin, Mail } from "lucide-react";
 import { personal } from "../../data/personal";
 import { AnimatedBackground } from "../ui/AnimatedBackground";
 import { Button } from "../ui/Button";
 
 export function HeroSection() {
+  const hero = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end start"] });
+  const opacity = useTransform(scrollYProgress, [0.05, 0.48], [1, 0]);
+  const y = useTransform(scrollYProgress, [0, 0.5], [0, -24]);
+
   return (
-    <section id="top" className="relative isolate flex min-h-svh flex-col justify-center overflow-hidden pb-20 pt-28 text-center sm:pb-28 sm:pt-32">
+    <section ref={hero} id="top" className="relative isolate flex min-h-svh flex-col justify-center overflow-hidden pb-20 pt-28 text-center sm:pb-28 sm:pt-32">
       <AnimatedBackground />
-      <h1 className="masthead font-heading font-normal" aria-label={personal.name}>
+      <motion.h1 className="masthead font-heading font-normal" aria-label={personal.name} style={reduced ? undefined : { opacity, y }}>
         <span className="name-line">
           {personal.firstName} <br className="sm:hidden" />
           <span className="tracking-[-.03em]">{personal.middleName}</span>
@@ -16,8 +24,8 @@ export function HeroSection() {
           <span className="name-line">{personal.lastName}</span>
           <span aria-hidden="true" className="signature-cursor" />
         </span>
-      </h1>
-      <div className="hero-actions relative px-4">
+      </motion.h1>
+      <motion.div className="hero-actions relative px-4" style={reduced ? undefined : { y }}>
         <p className="mt-6 text-balance text-[clamp(1rem,1.55vw,1.375rem)] tracking-[-.025em] text-[#cecece]">
           {personal.role}
         </p>
@@ -29,7 +37,7 @@ export function HeroSection() {
             Resume
           </Button>
         </div>
-      </div>
+      </motion.div>
       <div className="hero-meta absolute inset-x-4 bottom-4 flex items-center justify-between text-text-secondary sm:inset-x-10 sm:bottom-7 lg:inset-x-[4%]">
         <p className="flex items-center gap-2 font-mono text-[11px] sm:text-xs">
           <Globe2 size={16} strokeWidth={1.5} aria-hidden="true" className="hidden min-[380px]:block" />

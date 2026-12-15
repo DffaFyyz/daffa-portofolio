@@ -5,6 +5,7 @@ import { Expand, X } from "lucide-react";
 import { experiences, type Experience, type ExperienceImage } from "../../data/experiences";
 import { cn } from "../../lib/utils";
 import { useModal } from "../ui/useModal";
+import { useReveal } from "../ui/ScrollReveal";
 
 function ImagePreview({ image, close }: { image: ExperienceImage; close: () => void }) {
   const dialog = useModal();
@@ -86,12 +87,14 @@ function ExperienceMedia({ experience }: { experience: Experience }) {
 }
 
 export function ExperienceSection() {
+  const reveal = useReveal();
   return (
     <section id="experience" aria-labelledby="experience-title" className="chapter">
-      <h2 id="experience-title" className="section-title">Experience</h2>
+      <motion.h2 {...reveal()} id="experience-title" className="section-title">Experience</motion.h2>
       <ol className="mt-10 sm:mt-16">
         {experiences.map((experience, index) => (
-          <li
+          <motion.li
+            {...reveal(0.08)}
             key={`${experience.organization}-${experience.period}`}
             className="relative grid grid-cols-1 items-start gap-4 pb-14 pl-7 last:pb-0 sm:pl-10 md:grid-cols-[11rem_1fr] md:gap-x-8 md:pb-16 lg:grid-cols-[20%_1fr_21%] lg:gap-x-[4%]"
           >
@@ -110,7 +113,7 @@ export function ExperienceSection() {
               <p className="mt-4 max-w-[60ch] text-pretty leading-7 text-text-secondary">{experience.description}</p>
             </div>
             <ExperienceMedia experience={experience} />
-          </li>
+          </motion.li>
         ))}
       </ol>
     </section>

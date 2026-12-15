@@ -1,38 +1,42 @@
 import { useCallback, useState } from "react";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { personal } from "../../data/personal";
 import { projects, type Project } from "../../data/projects";
 import { trackReflection } from "../../lib/utils";
 import { ProjectCard, ProjectPreview } from "../projects/ProjectCard";
 import { ProjectDetailModal } from "../projects/ProjectDetailModal";
+import { ScrollReveal, useReveal } from "../ui/ScrollReveal";
 
 export function SelectedProjects() {
+  const reveal = useReveal();
   const [preview, setPreview] = useState(projects[0]);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const closeProject = useCallback(() => setSelectedProject(null), []);
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="chapter">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 sm:mb-12">
+      <motion.div {...reveal()} className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 sm:mb-12">
         <h2 id="projects-title" className="section-title">Selected projects</h2>
         <a className="text-link" href={personal.github} target="_blank" rel="noreferrer">
           More on GitHub <ArrowUpRight aria-hidden="true" />
         </a>
-      </div>
+      </motion.div>
       <div className="project-browser">
         <div className="project-index">
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              active={project === preview}
-              onPreview={setPreview}
-              onSelect={setSelectedProject}
-            />
+          {projects.map((project, index) => (
+            <ScrollReveal key={project.slug} delay={Math.min(index, 3) * 0.07}>
+              <ProjectCard
+                project={project}
+                active={project === preview}
+                onPreview={setPreview}
+                onSelect={setSelectedProject}
+              />
+            </ScrollReveal>
           ))}
         </div>
-        <button
+        <motion.button
+          {...reveal(0.08)}
           type="button"
           className="project-stage"
           onPointerMove={trackReflection}
@@ -50,7 +54,7 @@ export function SelectedProjects() {
               <span className="mt-3 block font-mono text-xs leading-6 text-text-muted">{project.tags.join(" / ")}</span>
             </span>
           ))}
-        </button>
+        </motion.button>
       </div>
       <AnimatePresence>
         {selectedProject && (

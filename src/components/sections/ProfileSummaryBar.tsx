@@ -5,7 +5,7 @@ import { DeveloperTerminal } from "./DeveloperTerminal";
 
 export function ProfileSummaryBar() {
   return (
-    <GlassPanel className="col-span-2 min-w-0 self-start lg:col-span-1">
+    <GlassPanel>
       <div className="flex min-h-14 items-center justify-between gap-2 border-b border-white/10 px-4 sm:px-5">
         <span className="flex items-center gap-2 font-mono text-xs text-text-muted" aria-hidden="true">
           <Terminal size={15} />

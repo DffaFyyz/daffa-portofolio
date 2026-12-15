@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 type ScrollRevealProps = {
@@ -7,21 +7,21 @@ type ScrollRevealProps = {
   delay?: number;
 };
 
-export function ScrollReveal({ children, className, delay = 0 }: ScrollRevealProps) {
+export function useReveal() {
   const reduceMotion = useReducedMotion();
-  const [hasFocus, setHasFocus] = useState(false);
-  const immediate = reduceMotion || hasFocus;
+  return (delay = 0) => reduceMotion ? {} : {
+    "data-reveal": "",
+    initial: { opacity: 0, y: 18 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "0px 0px 32px 0px" as const },
+    transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
+  };
+}
 
+export function ScrollReveal({ children, className, delay }: ScrollRevealProps) {
+  const reveal = useReveal();
   return (
-    <motion.div
-      className={className}
-      initial={reduceMotion ? false : { opacity: 0.55, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      animate={immediate ? { opacity: 1, y: 0 } : undefined}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: immediate ? 0 : 0.65, delay: immediate ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
-      onFocusCapture={() => setHasFocus(true)}
-    >
+    <motion.div className={className} {...reveal(delay)}>
       {children}
     </motion.div>
   );
